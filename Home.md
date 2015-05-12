@@ -6,11 +6,31 @@ There are many tales to tell of the quirky and unique beast that is gstreamer, a
 
 ## Build Process
 
-The build process is long and hard. Someday this section might detail the difficult journey. However, there is some hope, the official gstreamer SDK: 
+The build process is long and hard. Someday this section might detail the difficult journey. However, there is some hope, the official [GStreamer SDK](http://www.gstreamer.com/) might make this journey easier.
 
-http://www.gstreamer.com/
+The [GStreamer project](http://gstreamer.freedesktop.org/) also maintains up-to-date binary builds of the 1.x branch, for the [Mac OSX](http://gstreamer.freedesktop.org/data/pkg/osx/) and [Windows](http://gstreamer.freedesktop.org/data/pkg/windows/) platforms.
 
-might make this journey easier.
+## Java bindings
+
+The video library relies on the [gstreamer-java](https://code.google.com/p/gstreamer-java/) bindings to talk to the native GStreamer libraries. The current version of the bindings only support GStreamer 0.10, however we are trying to [gather efforts](https://github.com/gstreamer-java) to update them to support 1.x, which in turn would allow to us to use GStreamer 1.x in the video library.
+
+## Building the library from source
+
+The easies approach to build the library from source and use it from the PDE is to clone this repo inside the sketchbook's library folder inside the video subfolder (otherwise Processing won't pick the library up):
+
+```bash
+git clone https://github.com/processing/processing-video.git video
+```
+
+then edit the build.properties file so the variables __core.classpath.location__ and __compiler.classpath.location__ point to the right locations in your local copy of the main [processing repo](https://github.com/processing/processing).
+
+After that, you should be able to simply build the library:
+
+```bash
+ant build
+```
+
+which will generate the video.jar file inside library. Processing should be able recognize the new build after restarting the PDE.
 
 ## Listing Capture Devices
 
