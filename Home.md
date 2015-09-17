@@ -1,8 +1,8 @@
 ## Introduction
 
-In Processing 2.0, we've made the switch to a gstreamer-based video library (excising the Apple horror show that was QuickTime for Java).
+In Processing 2.0, we've made the switch to a GStreamer-based video library (excising the Apple horror show that was QuickTime for Java).
 
-There are many tales to tell of the quirky and unique beast that is gstreamer, and this document seeks to tell them.
+There are many tales to tell of the quirky and unique beast that is GStreamer, and this document seeks to tell them.
 
 ## Build Process
 
