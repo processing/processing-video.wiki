@@ -137,3 +137,7 @@ We haven't tried all of these media formats so we're not sure if the decoders ac
 + CMML stream 
 + ADPCM 
 + ATSC A/52 audio
+
+## Updating to GStreamer 1.x
+
+Thanks to [Gottfried Haider](https://github.com/gohai) and the development team behind [gstreamer-java](https://github.com/gstreamer-java), we were finally able to update the video library to use GStreamer 1.0. The 2.0-beta1 release (not yet available in the Contributions Manager) is the first result of that work. There are still issues to be dealt with, see this discussion in the Pull Request that incorporated the update: https://github.com/processing/processing-video/pull/84
