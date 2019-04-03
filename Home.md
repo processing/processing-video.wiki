@@ -1,18 +1,16 @@
 ## Introduction
 
-In Processing 2.0, we've made the switch to a GStreamer-based video library (excising the Apple horror show that was QuickTime for Java).
+In Processing 2.0, we've made the switch to a [GStreamer-based](https://gstreamer.freedesktop.org/) video library (excising the Apple horror show that was QuickTime for Java).
 
 There are many tales to tell of the quirky and unique beast that is GStreamer, and this document seeks to tell them.
 
 ## Build Process
 
-The build process is long and hard. Someday this section might detail the difficult journey. However, there is some hope, the official [GStreamer SDK](http://www.gstreamer.com/) might make this journey easier.
-
-The [GStreamer project](http://gstreamer.freedesktop.org/) also maintains up-to-date binary builds of the 1.x branch, for the [Mac OSX](http://gstreamer.freedesktop.org/data/pkg/osx/) and [Windows](http://gstreamer.freedesktop.org/data/pkg/windows/) platforms.
+The GStreamer maintainers provide packages of the latest stable version of the 1.x branch for various platforms, including Mac and Windows. Most Linux distributions include the latest GStreamer libraries by default. These packages can be downloaded from [here](https://gstreamer.freedesktop.org/download/).
 
 ## Java bindings
 
-The video library relies on the [gstreamer-java](https://code.google.com/p/gstreamer-java/) bindings to talk to the native GStreamer libraries. The current version of the bindings only support GStreamer 0.10, however we are trying to [gather efforts](https://github.com/gstreamer-java) to update them to support 1.x, which in turn would allow to us to use GStreamer 1.x in the video library.
+The video library relies on the [gstreamer-java](https://github.com/gstreamer-java) bindings to talk to the native GStreamer libraries. The 1.x branch of the video library used the [gstreamer-java bindings](https://github.com/gstreamer-java/gstreamer-java) that were compatible only with the 0.10 version of GStreamer, which is no longer developed. The upcoming version 2.0 of the video library, currently in beta stage, uses the new [gst1-java-core](https://github.com/gstreamer-java/gst1-java-core) bindings, derived from the original gstreamer-java bindings, but now compatible with the latest stable version of GStreamer (1.8.x or newer).
 
 ## Building the library from source
 
@@ -32,111 +30,9 @@ ant build
 
 which will generate the video.jar file inside library. Processing should be able recognize the new build after restarting the PDE.
 
-## Listing Capture Devices
+# Notes about the 1.x version of the video library
 
-The `Capture.list()` method operates differently on 2.0 than previous releases. In gstreamer, there's a concept of actual supported resolutions (and frame rates) for capture, so `Capture.list()` has been expanded to use all of that information.
-
-OS X, however, thinks different, and allows _any_ capture dimensions to be valid. To keep things in line with Windows and Linux, we're forced to pre-roll each of the cameras with no/default settings, which seems to give us the native resolution of the camera. Then that size is cut in half a few times over (until sizes get below 100 pixels) to produce a few synthetic sizes that can be reported via `Capture.list()`.
-
-The name-based selection of devices is half-supported in gstreamer, and looks to be going away, so we'll need our own code to keep this feature.
-
-### Some notes from Andrés extracted from a bug report
-
-As a reference, here is the link to the bugzilla entry about the qtkitvideosrc element, which is used by the video library to do capture under OSX: https://bugzilla.gnome.org/show_bug.cgi?id=661348
-
-Hopefully they will include my patches into the main line, and won't remove the property probe interface (needed to get the camera names) or, in the case they do, will replace with an analogous API.
-
-I just got the confirmation from the gstreamer developers that the property probe interface has been removed from the upcoming 1.0 release, although they say there will be a replacement at some later point.
-
-Until that replacement comes in, we might need to call the functions in QTKit and DirectShow that gives you the list of currently available devices directly from the video library. This is, actually, very simple code. for QTKit:
-
-```objectivec
-NSArray *devices = [QTCaptureDevice inputDevicesWithMediaType:QTMediaTypeVideo];
-```
-
-and for Direct Show:
-
-```c
-HDEVINFO devinfo = SetupDiGetClassDevsW (&KSCATEGORY_VIDEO, NULL, NULL, DIGCF_PRESENT | DIGCF_DEVICEINTERFACE);
-```
-
-The advantage of the property probe interface in gstreamer is that we got it for free through the `gstreamer-java` bindings. Now we will need to add our own binding JNA code to call them directly from Processing.
-
-Another thing is that the property probe for camera names never worked on Linux, but I found that on Linux appears to be a mechanism to retrieve names:
-
-http://www.freedesktop.org/software/systemd/gudev/
-
-http://gudev.sourceforge.net/ (seems like an outdated link)
-
-so it would be a matter to write the appropriate wrapper for it as well:
-
-http://www.freedesktop.org/software/systemd/gudev/GUdevEnumerator.html
-
-## Media Formats
-
-We haven't tried all of these media formats so we're not sure if the decoders actually work, but this is an edited list exported from GStreamer by @codeanticode.
-
-+ XviD video 
-+ Wavpack audio 
-+ Vorbis audio 
-+ Theora video 
-+ mpeg1 and mpeg2 video 
-+ mad mp3 
-+ FLX video 
-+ FLAC audio 
-+ PCM signed 20-bit little-endian planar 
-+ RealAudio 2.0 (28.8K)
-+ RealAudio 1.0 (14.4K)
-+ QDesign Music Codec 2
-+ MP3 (MPEG audio layer 3)
-+ MP3 (MPEG audio layer 3)
-+ MP2 (MPEG audio layer 2)
-+ MP1 (MPEG audio layer 1)
-+ MLP (Meridian Lossless Packing)
-+ FLAC (Free Lossless Audio Codec)
-+ DCA (DTS Coherent Acoustics)
-+ MPEG-4 Audio Lossless Coding (ALS)
-+ ALAC (Apple Lossless Audio Codec)
-+ ATSC A/52A (AC-3)
-+ AAC LATM (Advanced Audio Codec LATM syntax)
-+ Windows Media Video 9
-+ Windows Media Video 8
-+ Windows Media Video 7
-+ Sorenson Vector Quantizer 3 / Sorenson Video 3 / SVQ3
-+ Sorenson Vector Quantizer 1 / Sorenson Video 1 / SVQ1
-+ RealVideo 4.0
-+ RealVideo 3.0
-+ RealVideo 2.0
-+ RealVideo 1.0
-+ QuickTime video (RPZA)
-+ QuickTime Animation (RLE) video
-+ PPM (Portable PixelMap) image
-+ PNG image
-+ Microsoft Video 1
-+ Microsoft RLE
-+ MPEG-4 part 2 Microsoft variant version 3
-+ MPEG-4 part 2 Microsoft variant version 2
-+ MPEG-4 part 2 Microsoft variant version 1
-+ MPEG-1 video
-+ MPEG-4 part 2
-+ MPEG-2 video
-+ Apple MJPEG-B
-+ MJPEG (Motion JPEG)
-+ JPEG-LS
-+ H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
-+ Intel H.263
-+ H.263 / H.263-1996, H.263+ / H.263-1998 / H.263 version 2
-+ H.261
-+ Flash Video (FLV) / Sorenson Spark / Sorenson H.263
-+ Autodesk Animator Flic video
-+ Flash Screen Video v1
-+ DV (Digital Video)
-+ AAC audio 
-+ DV video 
-+ JPEG 
-+ CMML stream 
-+ ADPCM 
-+ ATSC A/52 audio
+The 1.x branch of the video library is no longer maintained. We are currently working to make the 2.0 beta branch the new default release of the library through the Contributions Manager in the PDE. Some old notes regarding the 1.x are available [here](video-1.x-notes) as an archived reference.
 
 ## Updating to GStreamer 1.x
 
