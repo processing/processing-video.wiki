@@ -39,3 +39,5 @@ The 1.x branch of the video library is no longer maintained. We are currently wo
 Thanks to [Gottfried Haider](https://github.com/gohai) and the development team behind [gstreamer-java](https://github.com/gstreamer-java), we were finally able to update the video library to use GStreamer 1.0. The 2.0-beta releases (not yet available in the Contributions Manager) are the first result of that work. There are still issues to be dealt with, see this discussion in the Pull Request that incorporated the update: https://github.com/processing/processing-video/pull/84
 
 The [2.0 milestone](https://github.com/processing/processing-video/milestone/1) lists some of the issues that should be addressed towards the stable release of the 2.0 version of the video library.
+
+In general, the top priorities would be to ensure that camera capture is well supported by the 2.0 stable release, since that's a very important use of the library, and that direct buffer to opengl texture functionality is re-implemented in 2.0.
