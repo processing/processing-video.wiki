@@ -30,10 +30,12 @@ ant build
 
 which will generate the video.jar file inside library. Processing should be able recognize the new build after restarting the PDE.
 
-# Notes about the 1.x version of the video library
+# Version 1.x of the video library
 
 The 1.x branch of the video library is no longer maintained. We are currently working to make the 2.0 beta branch the new default release of the library through the Contributions Manager in the PDE. Some old notes regarding the 1.x are available [here](video-1.x-notes) as an archived reference.
 
-## Updating to GStreamer 1.x
+# Version 2.x of the video library
 
-Thanks to [Gottfried Haider](https://github.com/gohai) and the development team behind [gstreamer-java](https://github.com/gstreamer-java), we were finally able to update the video library to use GStreamer 1.0. The 2.0-beta1 release (not yet available in the Contributions Manager) is the first result of that work. There are still issues to be dealt with, see this discussion in the Pull Request that incorporated the update: https://github.com/processing/processing-video/pull/84
+Thanks to [Gottfried Haider](https://github.com/gohai) and the development team behind [gstreamer-java](https://github.com/gstreamer-java), we were finally able to update the video library to use GStreamer 1.0. The 2.0-beta releases (not yet available in the Contributions Manager) are the first result of that work. There are still issues to be dealt with, see this discussion in the Pull Request that incorporated the update: https://github.com/processing/processing-video/pull/84
+
+The [2.0 milestone](https://github.com/processing/processing-video/milestone/1) lists some of the issues that should be addressed towards the stable release of the 2.0 version of the video library.
