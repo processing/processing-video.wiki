@@ -27,13 +27,13 @@ ant build
 
 which will generate the video.jar file inside library. Processing should be able recognize the new build after restarting the PDE.
 
-# Bundling GStreamer with the video library
+## Bundling GStreamer with the video library
 
 The GStreamer maintainers provide packages of the latest stable version of the 1.x branch for various platforms, including Mac and Windows. Most Linux distributions include the latest GStreamer libraries by default. These packages can be downloaded from [here](https://gstreamer.freedesktop.org/download/).
 
-# Versions of the video library
+## Versions of the video library
 
-## Video 2.x
+### Video 2.x
 
 Thanks to [Gottfried Haider](https://github.com/gohai) and the development team behind [gstreamer-java](https://github.com/gstreamer-java), we were finally able to update the video library to use GStreamer 1.0. The 2.0-beta releases (not yet available in the Contributions Manager) are the first result of that work. There are still issues to be dealt with, see this discussion in the Pull Request that incorporated the update: https://github.com/processing/processing-video/pull/84
 
@@ -41,6 +41,6 @@ The [2.0 milestone](https://github.com/processing/processing-video/milestone/1) 
 
 In general, the top priorities would be to ensure that camera capture is well supported by the 2.0 stable release, since that's a very important use of the library, and that direct buffer to opengl texture functionality is re-implemented in 2.0.
 
-## Video 1.x
+### Video 1.x 
 
 The 1.x branch of the video library is no longer maintained. We are currently working to make the 2.0 beta branch the new default release of the library through the Contributions Manager in the PDE. Some old notes regarding the 1.x are available [here](video-1.x-notes) as an archived reference.
