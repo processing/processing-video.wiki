@@ -1,18 +1,14 @@
 ## Introduction
 
-In Processing 2.0, we've made the switch to a [GStreamer-based](https://gstreamer.freedesktop.org/) video library (excising the Apple horror show that was QuickTime for Java).
+In Processing 2.0, we've made the switch to a [GStreamer-based](https://gstreamer.freedesktop.org/) video library (excising the Apple horror show that was QuickTime for Java). There are many tales to tell of the quirky and unique beast that is GStreamer, and this document seeks to tell them.
 
-There are many tales to tell of the quirky and unique beast that is GStreamer, and this document seeks to tell them.
+The video library relies on the [gstreamer-java](https://github.com/gstreamer-java) bindings to talk to the native GStreamer libraries. The 1.x branch of the video library used the [gstreamer-java bindings](https://github.com/gstreamer-java/gstreamer-java) that were compatible only with the 0.10 version of GStreamer, which is no longer developed. Version 2.0 of the video library uses the new [gst1-java-core](https://github.com/gstreamer-java/gst1-java-core) bindings, derived from the original gstreamer-java bindings, but now compatible with the latest stable version of GStreamer (1.8.x or newer).
 
 ## Development Environment
 
 The source code of the video library includes an Eclipse project so the development can be carried out within that IDE, but other environments, such as IntelliJ, should work as well. Details on how to setup the development environment using Eclipse are provided in [this page](eclipse-setup).
 
 The GStreamer maintainers provide packages of the latest stable version of the 1.x branch for various platforms, including Mac and Windows. Most Linux distributions include the latest GStreamer libraries by default. These packages can be downloaded from [here](https://gstreamer.freedesktop.org/download/).
-
-## Java bindings
-
-The video library relies on the [gstreamer-java](https://github.com/gstreamer-java) bindings to talk to the native GStreamer libraries. The 1.x branch of the video library used the [gstreamer-java bindings](https://github.com/gstreamer-java/gstreamer-java) that were compatible only with the 0.10 version of GStreamer, which is no longer developed. The upcoming version 2.0 of the video library, currently in beta stage, uses the new [gst1-java-core](https://github.com/gstreamer-java/gst1-java-core) bindings, derived from the original gstreamer-java bindings, but now compatible with the latest stable version of GStreamer (1.8.x or newer).
 
 ## Building the library from source
 
