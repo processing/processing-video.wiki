@@ -4,7 +4,9 @@ In Processing 2.0, we've made the switch to a [GStreamer-based](https://gstreame
 
 There are many tales to tell of the quirky and unique beast that is GStreamer, and this document seeks to tell them.
 
-## Build Process
+## Development Environment
+
+The source code of the video library includes an Eclipse project so the development can be carried out within that IDE, but other environments, such as IntelliJ, should work as well. Details on how to setup the development environment using Eclipse are provided in [this page](eclipse-setup).
 
 The GStreamer maintainers provide packages of the latest stable version of the 1.x branch for various platforms, including Mac and Windows. Most Linux distributions include the latest GStreamer libraries by default. These packages can be downloaded from [here](https://gstreamer.freedesktop.org/download/).
 
