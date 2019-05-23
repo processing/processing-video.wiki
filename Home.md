@@ -20,7 +20,7 @@ git clone git@github.com:processing/processing-video.git video
 
 then edit the build.properties file so the variables __core.classpath.location__ and __compiler.classpath.location__ point to the right locations in your local copy of the main [processing repo](https://github.com/processing/processing).
 
-After that, you should be able to simply build the library:
+After that, you should be able to change into the library's folder and simply build the library using [ant](https://ant.apache.org/):
 
 ```bash
 cd video
