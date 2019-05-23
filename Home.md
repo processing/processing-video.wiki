@@ -15,7 +15,7 @@ The GStreamer maintainers provide packages of the latest stable version of the 1
 The easies approach to build the library from source and use it from the PDE is to clone this repo inside the sketchbook's library folder inside the video subfolder (otherwise Processing won't pick the library up):
 
 ```bash
-git clone git@github.com:processing/processing-video.git
+git clone git@github.com:processing/processing-video.git video
 ```
 
 then edit the build.properties file so the variables __core.classpath.location__ and __compiler.classpath.location__ point to the right locations in your local copy of the main [processing repo](https://github.com/processing/processing).
@@ -23,7 +23,7 @@ then edit the build.properties file so the variables __core.classpath.location__
 After that, you should be able to simply build the library:
 
 ```bash
-cd processing-video
+cd video
 ant build
 ```
 
