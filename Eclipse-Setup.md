@@ -34,7 +34,7 @@ First of all, we start creating a new empty Eclipse project as indicated in the 
 
 ### II - Implement Processing and video methods in Test class
 
-We can import the core and video packages into our Test project because we add them to the Build path in the previous step. This will allow us to add all the functionality needed to to video operations in Processing, from our Eclipse project. For example, to test movie playback:
+We can import the core and video packages into our Test project because we added them to the Build path in the previous step. This will allow us to add all the functionality needed to to video operations in Processing, from our Eclipse project. For example, to test movie playback:
 
 ```java
 package video_test;
@@ -75,7 +75,7 @@ It is important to add a video file to the Eclipse project, in this case it is c
 
 ### III - Add Gstreamer paths to VM arguments
 
-When running the video library from Eclipse, we need to explicitly tell Java where to find the GStreamer base libraries and plugins (this is required only for Windows and Mac). Since the base libs should be located in <processing-video path>/library/<system> (where system is macosx64, windows64, or windows32), and the plugins in <processing-video path>/library/<system>/gstreamer-1.0, we set them using the gstreamer.library.path and gstreamer.plugin.path, which are set in the Run Configurations of the Eclipse project:
+When running the video library from Eclipse, we need to explicitly tell Java where to find the GStreamer base libraries and plugins (this is required only for Windows and Mac). Since the base libs should be located in ```<processing-video path>/library/<system>``` (where system is macosx64, windows64, or windows32), and the plugins in ```<processing-video path>/library/<system>/gstreamer-1.0```, we set them using the gstreamer.library.path and gstreamer.plugin.path, which are set in the Run Configurations of the Eclipse project:
 
 ![image](https://user-images.githubusercontent.com/62246/58271115-48e46600-7d59-11e9-9007-d4a8bb5457f0.png)
 
