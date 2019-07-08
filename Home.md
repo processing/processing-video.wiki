@@ -29,7 +29,28 @@ which will generate the video.jar file inside library. Processing should be able
 
 ## Bundling GStreamer with the video library
 
-The GStreamer maintainers provide packages of the latest stable version of the 1.x branch for various platforms, including Mac and Windows. Most Linux distributions include the latest GStreamer libraries by default. These packages can be downloaded from [here](https://gstreamer.freedesktop.org/download/).
+The GStreamer maintainers provide packages of the latest stable version of the 1.x branch for various platforms, including Mac and Windows. Most Linux distributions include the latest GStreamer libraries by default. These packages can be downloaded from [here](https://gstreamer.freedesktop.org/download/). [This page](https://gstreamer.freedesktop.org/documentation/deploying/mac-osx.html) from GStreamer's documentation includes useful, up-to-date information on [how to deploy GStreamer across different platforms](https://gstreamer.freedesktop.org/documentation/deploying/index.html). Even though these deployment guidelines recommend to use a system-wide install of GStreamer, the video library bundles the GStreamer libraries for macOS and Windows. This makes the library package fairly large, but the advantage is that there is no need to install GStreamer separately. 
+
+In order to bundle the GStreamer libraries when creating a distribution package of the video library, a few [utility scripts](https://github.com/processing/processing-video/tree/master/scripts) are included in the repo, that should be run before running ant on Windows and Mac separately:
+
+### MacOS
+
+First, install the latest GStreamer runtime package for MacOS on your development machine, which can be downloaded [from here](https://gstreamer.freedesktop.org/download/#macos). Then, change into the scripts folder and run the ```pack_macosx_libs.sh``` script:
+
+```
+cd scripts
+./pack_macosx_libs.sh
+```
+
+This should generate a maxosx64 folder inside library containing all the GStreamer native libraries for Mac. The ant build script will include them into the video.zip package when running the dist target.
+
+### Windows
+
+TODO
+
+## Using a system-wide install of GStreamer
+
+As long as a recent release of GStreamer is installed on the system, and the GST environmental variables are properly set, then Processing should be able to use the system-wide GStreamer libraries, making the bundled ones unnecessary, in case you need to remove them to save space.
 
 ## Versions of the video library
 
