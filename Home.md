@@ -46,7 +46,14 @@ This should generate a maxosx64 folder inside library containing all the GStream
 
 ### Windows
 
-TODO
+Install the latest GStreamer runtime and development package for your Windows (x32 or x64 depending on your system). The necessary Gstreamer installs can be downloaded [from here](https://gstreamer.freedesktop.org/download/#windows). Run both installs as COMPLETE. Then, change into the scripts folder and run the ```pack_windows_libs.bat``` script:
+
+```
+cd scripts
+pack_windows_libs.bat
+```
+
+This should generate a windows(32/64) folder inside the library containing all the Gstreamer native libraries necessary for development. The ant build script will include them into the video.zip package when running the dist target.
 
 ## Using a system-wide install of GStreamer
 
