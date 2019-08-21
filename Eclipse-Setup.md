@@ -36,7 +36,7 @@ First of all, we start creating a new empty Eclipse project as indicated in the 
 
 We can import the core and video packages into our Test project because we added them to the Build path in the previous step. This will allow us to add all the functionality needed to to video operations in Processing, from our Eclipse project. 
 
-#### a - For testing movie playback:
+#### A - For testing movie playback:
 
 ```java
 package video_test;
@@ -75,16 +75,15 @@ public class Test extends PApplet {
 
 It is important to add a video file to the Eclipse project, in this case it is called launch2.mp4, and should be located in a data folder created in the root of the project. Also, remember to set all methods, particularly movieEvent, as public. Otherwise, playback will not work. 
 
-#### b - For testing capture playback:
+#### B - For testing capture playback:
 
 ```java
-package video_debug;
+package video_test;
 
 import processing.core.*;
 import processing.video.*;
 
 public class TestCapture extends PApplet {
-
 
 	Capture cam;
 
@@ -93,7 +92,6 @@ public class TestCapture extends PApplet {
 	}
 	
 	public void setup() {
-
 
 	  String[] cameras = Capture.list();
 
@@ -110,8 +108,6 @@ public class TestCapture extends PApplet {
 	    // The camera can be initialized directly using an element
 	    // from the array returned by list():
 	    cam = new Capture(this, cameras[0]);
-	    // Or, the settings can be defined based on the text in the list
-	    //cam = new Capture(this, 640, 480, "Built-in iSight", 30);
 	    
 	    // Start capturing the images from the camera
 	    cam.start();
@@ -123,14 +119,10 @@ public class TestCapture extends PApplet {
 	    cam.read();
 	  }
 	  image(cam, 0, 0, width, height);
-	  // The following does the same as the above image() line, but 
-	  // is faster when just drawing the image without any additional 
-	  // resizing, transformations, or tint.
-	  //set(0, 0, cam);
 	}
 	
 	  public static void main(String[] args) {
-		    PApplet.main("video_debug.TestCapture");
+		    PApplet.main("video_test.TestCapture");
 		  }
 }
 ```
