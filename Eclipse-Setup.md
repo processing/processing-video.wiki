@@ -88,7 +88,7 @@ public class TestCapture extends PApplet {
 	Capture cam;
 
 	public void settings() {
-		  size(640, 480);
+	size(640, 480);
 	}
 	
 	public void setup() {
@@ -122,10 +122,12 @@ public class TestCapture extends PApplet {
 	}
 	
 	  public static void main(String[] args) {
-		    PApplet.main("video_test.TestCapture");
-		  }
+	   PApplet.main("video_test.TestCapture");
+	}
 }
 ```
+
+Remember to have a capture device attached for Capture functionality to work properly. Also, remember to set all methods as public. Otherwise, playback will not work. 
 
 ### III - Add Gstreamer paths to VM arguments
 
