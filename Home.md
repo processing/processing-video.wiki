@@ -55,10 +55,9 @@ pack_windows_libs.bat
 
 This should generate a windows(32/64) folder inside the library containing all the GStreamer native libraries necessary for windows development. The ant build script will include them into the video.zip package when running the dist target.
 
-If 'BUILD FAILED'
-..Please build the core library first and make sure it sits in...
+If you encounter 'BUILD FAILED. Please build the core library first...'
 
-Go to the processing-video root folder, open build.properties, and manually set core.classpath.location
+Go to the processing-video root folder, open build.properties, and manually set core.classpath.location to where core.jar is built.
 
 For example:
 core.classpath.location= C:/ProcessingCore/processing/core/library
