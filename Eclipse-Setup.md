@@ -127,7 +127,7 @@ public class TestCapture extends PApplet {
 }
 ```
 
-Remember to have a capture device attached for Capture functionality to work properly. Also, remember to set all methods as public. Otherwise, playback will not work. 
+Remember to have a capture device attached for Capture functionality to work properly. Also, remember to set all methods as public.
 
 ### III - Add Gstreamer paths to VM arguments
 
