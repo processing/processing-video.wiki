@@ -55,6 +55,15 @@ pack_windows_libs.bat
 
 This should generate a windows(32/64) folder inside the library containing all the GStreamer native libraries necessary for windows development. The ant build script will include them into the video.zip package when running the dist target.
 
+If 'BUILD FAILED'
+..Please build the core library first and make sure it sits in...
+
+Go to the processing-video root folder, open build.properties, and manually set core.classpath.location
+
+For example:
+core.classpath.location= C:/ProcessingCore/processing/core/library
+compiler.classpath.location=../processing/java/mode/
+
 ## Using a system-wide install of GStreamer
 
 As long as a recent release of GStreamer is installed on the system, and the GST environmental variables are properly set, then Processing should be able to use the system-wide GStreamer libraries, making the bundled ones unnecessary, in case you need to remove them to save space.
