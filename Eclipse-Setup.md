@@ -52,10 +52,10 @@ public class Test extends PApplet {
   }
 
   public void setup() {	  
-	background(0);
-	// Load and play the video in a loop
-	movie = new Movie(this, "launch2.mp4");
-	movie.loop();
+    background(0);
+    // Load and play the video in a loop
+    movie = new Movie(this, "launch2.mp4");
+    movie.loop();
   }
 
   public void draw() {
@@ -63,13 +63,12 @@ public class Test extends PApplet {
   }	
 	
   public void movieEvent(Movie m) {
-	m.read();
+    m.read();
   }  
   
   public static void main(String[] args) {
     PApplet.main("video_test.Test");
   }
-
 }
 ```
 
@@ -84,46 +83,44 @@ import processing.core.*;
 import processing.video.*;
 
 public class TestCapture extends PApplet {
+  Capture cam;
 
-	Capture cam;
+  public void settings() {
+    size(640, 480);
+  }
+  
+  public void setup() {
+    String[] cameras = Capture.list();
 
-	public void settings() {
-	size(640, 480);
-	}
+    if (cameras == null) {
+      println("Failed to retrieve the list of available cameras, will try the default...");
+      cam = new Capture(this, 640, 480);
+    } else if (cameras.length == 0) {
+      println("There are no cameras available for capture.");
+      exit();
+    } else {
+      println("Available cameras:");
+      printArray(cameras);
+
+      // The camera can be initialized directly using an element
+      // from the array returned by list():
+      cam = new Capture(this, cameras[0]);
+      
+      // Start capturing the images from the camera
+      cam.start();
+    }
+  }
+
+  public void draw() {
+    if (cam.available() == true) {
+      cam.read();
+    }
+    image(cam, 0, 0, width, height);
+  }
 	
-	public void setup() {
-
-	  String[] cameras = Capture.list();
-
-	  if (cameras == null) {
-	    println("Failed to retrieve the list of available cameras, will try the default...");
-	    cam = new Capture(this, 640, 480);
-	  } if (cameras.length == 0) {
-	    println("There are no cameras available for capture.");
-	    exit();
-	  } else {
-	    println("Available cameras:");
-	    printArray(cameras);
-
-	    // The camera can be initialized directly using an element
-	    // from the array returned by list():
-	    cam = new Capture(this, cameras[0]);
-	    
-	    // Start capturing the images from the camera
-	    cam.start();
-	  }
-	}
-
-	public void draw() {
-	  if (cam.available() == true) {
-	    cam.read();
-	  }
-	  image(cam, 0, 0, width, height);
-	}
-	
-	  public static void main(String[] args) {
-	   PApplet.main("video_test.TestCapture");
-	}
+  public static void main(String[] args) {
+    PApplet.main("video_test.TestCapture");
+  }
 }
 ```
 
