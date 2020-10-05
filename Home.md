@@ -46,7 +46,7 @@ This should generate a maxosx64 folder inside library containing all the GStream
 
 ### Windows
 
-First, install the latest GStreamer runtime and development package for your Windows version (x32 or x64), which can be downloaded [from here](https://gstreamer.freedesktop.org/download/#windows). Run both installs as COMPLETE. Then, change into the scripts folder and run the ```pack_windows_libs.bat``` script:
+First, install the MinGW 32-bit and 64-bit GStreamer runtime packages for Windows, which can be downloaded [from here](https://gstreamer.freedesktop.org/download/#windows). Run both installs as COMPLETE. Most recent version that we tested was 1.16.2 (we had some issues using the 1.18.0 MSVC runtime package). Then, change into the scripts folder and run the ```pack_windows_libs.bat``` script:
 
 ```
 cd scripts
