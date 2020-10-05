@@ -61,8 +61,10 @@ Go to the processing-video root folder, open build.properties, and manually set 
 
 For example:
 
+```
 core.classpath.location= C:/ProcessingCore/processing/core/library
 compiler.classpath.location=../processing/java/mode/
+```
 
 ## Using a system-wide install of GStreamer
 
