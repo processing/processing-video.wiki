@@ -50,9 +50,10 @@ Distributing full applications and modules (such as Processing libraries) on rec
 
 1. Create a Developer ID Application certificate in your Apple developer account: https://developer.apple.com/account/resources/certificates/list 
 2. Export the environmental variables VIDEO_APPLE_ID, VIDEO_LIB_PASSWORD, and PROVIDER_SHORT_NAME with the following values:
-  * VIDEO_APPLE_ID=<Apple developer user ID>
-  * VIDEO_LIB_PASSWORD=<App password specifically created for the video library> 
-  * PROVIDER_SHORT_NAME=<ASC provider short name>
+  * VIDEO_APPLE_ID=Apple developer user ID
+  * VIDEO_LIB_PASSWORD=App password specifically created for the video library
+  * PROVIDER_SHORT_NAME=ASC provider short name
+
 The app password for the video library can be created in [this Apple ID site](https://appleid.apple.com/account/manage), which also requires an Apple Developer ID. The short name of the ASC provider (in most cases it is just your Apple Developer ID) can be retrieved using the following command: ```/usr/bin/xcrun altool --list-providers --username $VIDEO_APPLE_ID --password $VIDEO_LIB_PASSWORD>```
 
 Once these two steps are completed, you should be able to run ```ant dist``` without errors.
