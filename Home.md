@@ -44,6 +44,19 @@ cd scripts
 
 This should generate a maxosx64 folder inside library containing all the GStreamer native libraries for Mac. The ant build script will include them into the video.zip package when running the dist target.
 
+### Code signing and notarization on MacOS
+
+Distributing full applications and modules (such as Processing libraries) on recent versions of macOS requires the software to be code signed and notarized by the developer. In order to perform these tasks on your own build of the video library, you'll need a $99/yr Apple developer ID. The ant build script will try to execute code signing (of the macOS GStreamer binaries) and notarization targets for you, but you need to do the following first: 
+
+1. Create a Developer ID Application certificate in your Apple developer account: https://developer.apple.com/account/resources/certificates/list 
+2. Export the environmental variables VIDEO_APPLE_ID, VIDEO_LIB_PASSWORD, and PROVIDER_SHORT_NAME with the following values:
+  * VIDEO_APPLE_ID=<Apple developer user ID>
+  * VIDEO_LIB_PASSWORD=<App password specifically created for the video library> 
+  * PROVIDER_SHORT_NAME=<ASC provider short name>
+The app password for the video library can be created in [this Apple ID site](https://appleid.apple.com/account/manage), which also requires an Apple Developer ID. The short name of the ASC provider (in most cases it is just your Apple Developer ID) can be retrieved using the following command: ```/usr/bin/xcrun altool --list-providers --username $VIDEO_APPLE_ID --password $VIDEO_LIB_PASSWORD>```
+
+Once these two steps are completed, you should be able to run ```ant dist``` without errors.
+
 ### Windows
 
 First, install the MinGW 32-bit and 64-bit GStreamer runtime packages for Windows, which can be downloaded [from here](https://gstreamer.freedesktop.org/download/#windows). Run both installs as COMPLETE. Most recent version that we tested was 1.16.2 (we had some issues using the 1.18.0 MSVC runtime package). Then, change into the scripts folder and run the ```pack_windows_libs.bat``` script:
