@@ -16,7 +16,13 @@ The easies approach to build the library from source and use it from the PDE is 
 git clone git@github.com:processing/processing-video.git video
 ```
 
-then edit the build.properties file so the variables __core.classpath.location__ and __compiler.classpath.location__ point to the right locations in your local copy of the main [processing repo](https://github.com/processing/processing).
+then create a filed called local.properties in the root folder with the following content: 
+
+```
+processing.dir=<path to local repository with Processing source code>
+```
+
+(this means that you need to checkout the main [Processing repo](https://github.com/processing/processing4) somewhere in your computer).
 
 After that, you should be able to change into the library's folder and simply build the library using [ant](https://ant.apache.org/):
 
