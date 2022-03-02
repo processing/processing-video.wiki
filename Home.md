@@ -90,6 +90,18 @@ compiler.classpath.location=../processing/java/mode/
 
 As long as a recent release of GStreamer is installed on the system, and the GST environmental variables are properly set, then Processing should be able to use the system-wide GStreamer libraries, making the bundled ones unnecessary, in case you need to remove them to save space.
 
+## Building GStreamer from source
+
+The GStreamer project recently started using a new build system called [Meson](https://mesonbuild.com/). [Here there are some docs](https://gstreamer.freedesktop.org/documentation/installing/building-from-source-using-meson.html) about using Meson to build GStreamer.
+
+Meson downloads and builds all the required dependencies, and can generate GStreamer libraries ready to bundle with the video library. We have used this approach in the 2.1 release of the video library to incorporate amd64 binaries of GStreamer for Linux. For this to work, the Meson build has to be done with a predetermined prefix:
+
+```
+> meson --prefix=/path/to/install/prefix builddir
+> ninja -C builddir
+> meson install -C builddir
+```
+
 ## Versions of the video library
 
 ### Video 2.x
