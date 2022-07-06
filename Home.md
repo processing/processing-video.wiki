@@ -41,14 +41,14 @@ In order to bundle the GStreamer libraries when creating a distribution package 
 
 ### MacOS
 
-First, install the latest GStreamer runtime package for MacOS on your development machine, which can be downloaded [from here](https://gstreamer.freedesktop.org/download/#macos). Then, change into the scripts folder and run the ```pack_macosx_libs.sh``` script:
+First, install the latest GStreamer Universal runtime package for MacOS on your development machine, which can be downloaded [from here](https://gstreamer.freedesktop.org/download/#macos). Then, change into the scripts folder and run the ```pack_macos_libs.sh``` script:
 
 ```
 cd scripts
-./pack_macosx_libs.sh
+./pack_macos_libs.sh
 ```
 
-This should generate a maxosx64 folder inside library containing all the GStreamer native libraries for Mac. The ant build script will include them into the video.zip package when running the dist target.
+This should generate a macos-universal folder inside library containing all the GStreamer universal native libraries for Mac (x86_64 and arm64). The ant build script will include them into the video.zip package when running the dist target.
 
 ### Code signing and notarization on MacOS
 
