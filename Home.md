@@ -48,7 +48,7 @@ cd scripts
 ./pack_macos_libs.sh
 ```
 
-This should generate a macos-universal folder inside library containing all the GStreamer universal native libraries for Mac (x86_64 and arm64). The ant build script will include them into the video.zip package when running the dist target.
+This should generate separate macos-x86_64 and macos-aarch64 folders inside library containing all the GStreamer native libraries for Mac (x86_64 and arm64 architectures). The ant build script will include them into the video.zip package when running the dist target.
 
 ### Code signing and notarization on MacOS
 
