@@ -54,7 +54,7 @@ This should generate separate macos-x86_64 and macos-aarch64 folders inside libr
 
 Distributing full applications and modules (such as Processing libraries) on recent versions of macOS requires the software to be code signed and notarized by the developer. In order to perform these tasks on your own build of the video library, you'll need a $99/yr Apple developer ID. The ant build script will try to execute code signing (of the macOS GStreamer binaries) and notarization targets for you, but you need to do the following first: 
 
-1. Create a Developer ID Application certificate in your Apple developer account: https://developer.apple.com/account/resources/certificates/list 
+1. Create a Developer ID Application certificate in the certificates section of your [Apple developer account](https://developer.apple.com/account/resources/certificates/list)  
 2. Export the environmental variables APPLE_ID, VIDEO_LIB_PASSWORD, and PROVIDER_SHORT_NAME with the following values:
   * APPLE_DEV_COMMON_NAME=Common name of subject in the Apple Developer certificate, can get it from ```security find-identity```
   * VIDEO_APPLE_ID=Apple developer user ID
