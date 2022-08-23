@@ -39,6 +39,12 @@ The GStreamer maintainers provide packages of the latest stable version of the 1
 
 In order to bundle the GStreamer libraries when creating a distribution package of the video library, a few [utility scripts](https://github.com/processing/processing-video/tree/master/scripts) are included in the repo, that should be run before running ant on Windows and Mac separately:
 
+### Windows
+
+For bundling GStreamer with the video library, use the MSVC 64-bits libraries. Once installed on your computer (choose the COMPLETE option in the installer), you can run the ```pack_windows_libs.bat``` batch script from the command line to copy the GStreamer libraries to the library folder under the video library, which will organize the GStreamer base and plugin files for the video library to be able to load them when running a Processing sketch or exported application. 
+
+When using the GStreamer libraries from a system-wide install, either the MSVC or the MinGW 64-bits versions of GStreamer are compatible with the video library. But make sure to use at least release 1.20.3 of GStreamer.
+
 ### MacOS
 
 First, install the latest GStreamer Universal runtime package for MacOS on your development machine, which can be downloaded [from here](https://gstreamer.freedesktop.org/download/#macos). Then, change into the scripts folder and run the ```pack_macos_libs.sh``` script:
