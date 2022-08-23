@@ -39,12 +39,6 @@ The GStreamer maintainers provide packages of the latest stable version of the 1
 
 In order to bundle the GStreamer libraries when creating a distribution package of the video library, a few [utility scripts](https://github.com/processing/processing-video/tree/master/scripts) are included in the repo, that should be run before running ant on Windows and Mac separately:
 
-### Windows
-
-For bundling GStreamer with the video library, use the MSVC 64-bits libraries. Once installed on your computer (choose the COMPLETE option in the installer), you can run the ```pack_windows_libs.bat``` batch script from the command line to copy the GStreamer libraries to the library folder under the video library, which will organize the GStreamer base and plugin files for the video library to be able to load them when running a Processing sketch or exported application. 
-
-When using the GStreamer libraries from a system-wide install, either the MSVC or the MinGW 64-bits versions of GStreamer are compatible with the video library. But make sure to use at least release 1.20.3 of GStreamer.
-
 ### MacOS
 
 First, install the latest GStreamer Universal runtime package for MacOS on your development machine, which can be downloaded [from here](https://gstreamer.freedesktop.org/download/#macos). Then, change into the scripts folder and run the ```pack_macos_libs.sh``` script:
@@ -71,14 +65,14 @@ Once these two steps are completed, you should be able to run ```ant dist``` wit
 
 ### Windows
 
-First, install the MinGW 32-bit and 64-bit GStreamer runtime packages for Windows, which can be downloaded [from here](https://gstreamer.freedesktop.org/download/#windows). Run both installs as COMPLETE. Most recent version that we tested was 1.16.2 (we had some issues using the 1.18.0 MSVC runtime package). Then, change into the scripts folder and run the ```pack_windows_libs.bat``` script:
+For bundling GStreamer with the video library, use the MSVC 64-bits installer (Windows 32-bits is no longer supported in Processing 4), which can be downloaded [from here](https://gstreamer.freedesktop.org/download/#windows). Run the install as COMPLETE. Then, change into the scripts folder and run the ```pack_windows_libs.bat``` script:
 
 ```
 cd scripts
 pack_windows_libs.bat
 ```
 
-This should generate a windows(32/64) folder inside the library containing all the GStreamer native libraries necessary for windows development. The ant build script will include them into the video.zip package when running the dist target.
+This should generate a windows-amd64 folder inside the library containing all the GStreamer native libraries necessary for windows development. The ant build script will include them into the video.zip package when running the dist target.
 
 If you encounter 'BUILD FAILED. Please build the core library first...'
 
@@ -93,7 +87,7 @@ compiler.classpath.location=../processing/java/mode/
 
 ## Using a system-wide install of GStreamer
 
-As long as a recent release of GStreamer is installed on the system, and the GST environmental variables are properly set, then Processing should be able to use the system-wide GStreamer libraries, making the bundled ones unnecessary, in case you need to remove them to save space.
+As long as a recent release of GStreamer is installed on the system, and the GST environmental variables are properly set, then Processing should be able to use the system-wide GStreamer libraries, making the bundled ones unnecessary, in case you need to remove them to save space. Either the MSVC or the MinGW 64-bits versions of GStreamer are compatible with the latest version of the video library (2.2 and newer). But make sure to use at least release 1.20.3 of GStreamer.
 
 ## Building GStreamer from source
 
