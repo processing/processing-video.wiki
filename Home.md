@@ -89,17 +89,30 @@ compiler.classpath.location=../processing/java/mode/
 
 As long as a recent release of GStreamer is installed on the system, and the GST environmental variables are properly set, then Processing should be able to use the system-wide GStreamer libraries, making the bundled ones unnecessary, in case you need to remove them to save space. Either the MSVC or the MinGW 64-bits versions of GStreamer are compatible with the latest version of the video library (2.2 and newer). But make sure to use at least release 1.20.3 of GStreamer.
 
-## Building GStreamer from source
+## Linux
 
-The GStreamer project recently started using a new build system called [Meson](https://mesonbuild.com/). [Here there are some docs](https://gstreamer.freedesktop.org/documentation/installing/building-from-source-using-meson.html) about using Meson to build GStreamer.
+On Linux, we can generate our GStreamer build using a system called [Meson](https://mesonbuild.com/). [Here there are some docs](https://gstreamer.freedesktop.org/documentation/installing/building-from-source-using-meson.html) about using Meson to build GStreamer.
 
-Meson downloads and builds all the required dependencies, and can generate GStreamer libraries ready to bundle with the video library. We have used this approach in the 2.1 release of the video library to incorporate amd64 binaries of GStreamer for Linux. For this to work, the Meson build has to be done with a predetermined prefix:
+Meson downloads and builds all the required dependencies, and can generate GStreamer libraries ready to bundle with the video library. We have used this approach in the 2.1 release of the video library to incorporate amd64 binaries of GStreamer for Linux. 
+
+After cloning the repo with the desired version of GStreamer, you create a folder to store the build files and then follow the build process using meson and ninja:
 
 ```
-> meson --prefix=/path/to/install/prefix builddir
+> git clone --branch 1.20 https://gitlab.freedesktop.org/gstreamer/gstreamer.git
+> mkdir build-1.20
+> cd gstreamer
+> meson --prefix=<full path to build-1.20> builddir
 > ninja -C builddir
 > meson install -C builddir
 ```
+Once the build process has been completed, you can use the provided script to package the native libraries for inclusion in the video library:
+
+```
+> cd scripts
+> pack_linux_libs.sh
+```
+
+The location of the build folder using with meson has to be manually set in the pack_linux_libs script using an environmental variable for that purpose. 
 
 ## Versions of the video library
 
