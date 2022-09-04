@@ -24,7 +24,7 @@ The video library needs the GStreamer native libraries in order to run, which ar
 
 ## Create debug Processing sketch in Eclipse
 
-Once we have processing-core and processing-video imported in Eclipse and the GStreamer libraries copied into processing-video in the case we are developing either on Windows or Mac, we need to create an Eclipse project that allows to run a Processing sketch using the video's classes. This tutorial on [Processing in Eclipse](https://processing.org/tutorials/eclipse/) is useful, but we need to do a different configuration: 
+Once we have processing-core and processing-video imported in Eclipse and the GStreamer libraries copied into processing-video in the case we are developing either on Windows or Mac, we need to create an Eclipse project that allows to run a Processing sketch using the video's classes:
 
 ### I - Create Eclipse project
 
