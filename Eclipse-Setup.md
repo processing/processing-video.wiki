@@ -128,7 +128,7 @@ Remember to have a capture device attached for Capture functionality to work pro
 
 ### III - Add Gstreamer paths to VM arguments
 
-When running the video library from Eclipse, we need to explicitly tell Java where to find the GStreamer base libraries and plugins (this is required only for Windows and Mac). Since the base libs should be located in ```<processing-video path>/library/<system>``` (where system is macosx64, windows64, or windows32), and the plugins in ```<processing-video path>/library/<system>/gstreamer-1.0```, we set them using the gstreamer.library.path and gstreamer.plugin.path, which are set in the Run Configurations of the Eclipse project:
+When running the video library from Eclipse, we need to explicitly tell Java where to find the GStreamer base libraries and plugins (this is required only for Windows and Mac). Since the base libs should be located in ```<processing-video path>/library/<system>``` (where system is macos-aarch64, macos-x86_64, windows_amd64, or linux-amd64), and the plugins in ```<processing-video path>/library/<system>/gstreamer-1.0```, we set them using the gstreamer.library.path and gstreamer.plugin.path, which are set in the Run Configurations of the Eclipse project:
 
 ![image](https://user-images.githubusercontent.com/62246/58271115-48e46600-7d59-11e9-9007-d4a8bb5457f0.png)
 
