@@ -56,7 +56,7 @@ Distributing full applications and modules (such as Processing libraries) on rec
 
 1. Create a Developer ID Application certificate in the certificates section of your [Apple developer account](https://developer.apple.com/account/resources/certificates/list)  
 2. Export the environmental variables APPLE_ID, VIDEO_LIB_PASSWORD, and PROVIDER_SHORT_NAME with the following values:
-  * APPLE_DEV_COMMON_NAME=Common name of subject in the Apple Developer certificate, can get it from ```security find-identity```
+  * APPLE_DEV_COMMON_NAME=Common name of subject in the Apple Developer certificate, can get it by running the following command: ```security find-identity```
   * VIDEO_APPLE_ID=Apple developer user ID
   * VIDEO_LIB_PASSWORD=App password specifically created for video library. It can be created in [this Apple ID site](https://appleid.apple.com/account/manage), which also requires an Apple Developer ID
   * PROVIDER_SHORT_NAME=ASC provider short name, can be retrieved using the following command: ```/usr/bin/xcrun altool --list-providers --username $VIDEO_APPLE_ID --password $VIDEO_LIB_PASSWORD>```
