@@ -4,13 +4,13 @@ In order to develop the video library using the [Eclipse IDE](https://www.eclips
 
 ### I - Setting up Processing
 
-Since we only require [processing](https://github.com/processing/processing) as a dependency, perform a shallow clone of the processing repo and build it by running ant in the processing/build folder, as detailed in the [build instructions for Processing](https://github.com/processing/processing/wiki/Build-Instructions):
+Since we only require [Processing 4](https://github.com/processing/processing4) as a dependency, perform a shallow clone of the processing repo and build it by running ant in the processing/build folder, as detailed in the [build instructions for Processing](https://github.com/processing/processing4/blob/main/build/README.md):
 
-```git clone https://github.com/processing/processing.git --depth 1``` 
+```git clone https://github.com/processing/processing4.git --depth 1``` 
 
 ### II - Import processing-core project into Eclipse
 
-1. Import the Processing repo into Eclipse:
+1. Import the Processing 4 repo into Eclipse:
 _Import > Projects from Git > Existing local repository > Select Processing folder > Import existing eclipse project_
 2. Select processing-core
 
@@ -20,7 +20,7 @@ Import the processing-video repo into Eclipse, following the same procedure expl
 
 ### IV - Copy GStreamer libraries
 
-The video library needs the GStreamer libraries in order to run. On Linux, GStreamer is available by default in most distributions, but Windows and MacOS need separate installs, so GStreamer is directly bundled with the video library. Download the appropriate package for your system from this [file release](https://github.com/codeanticode/gstreamer-libs-for-processing/releases/tag/1.14), either Windows 32 bit, Windows 64 bit, or MacOS (64 bit only), uncompress and copy the folder into processing-video/library.
+The video library needs the GStreamer native libraries in order to run, which are not included in the source repository because they are take up a lot of space. You can get them from the [latest package](https://github.com/processing/processing-video/releases/tag/latest) of the video library, download video.zip, unzip the file and then you will find all the GStreamer native library sub-folders (macos-aarch64, macos-x86_64, windows-amd64, and linux-amd64) under the library folder of the video library. Copy (or move) those to the library folder of your local clone of the source.
 
 ## Create debug Processing sketch in Eclipse
 
