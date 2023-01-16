@@ -1,4 +1,4 @@
-This page lists some notes concerning version 1.x of the video library. It is no longer maintained, so this notes are kept as an archival. 
+This page lists some notes concerning version 1.x of the video library. It is no longer maintained, so these notes are kept as an archive. 
 
 ## Listing Capture Devices
 
